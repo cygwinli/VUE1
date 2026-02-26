@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>Vue 待办清单</title>
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+  <style>
+    .done { text-decoration: line-through; color: #999; }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <h2>待办清单</h2>
+    <!-- 输入待办 + 添加按钮 -->
+    <input v-model="todoText" placeholder="输入待办事项">
+    <button @click="addTodo">添加</button>
+    
+    <!-- 待办列表 -->
+    <ul>
+      <li v-for="(todo, index) in todoList" :key="index" :class="{ done: todo.done }">
+        <input type="checkbox" v-model="todo.done">
+        {{ todo.text }}
+        <button @click="deleteTodo(index)">删除</button>
+      </li>
+    </ul>
+    
+    <!-- 统计未完成数量 -->
+    <p>未完成：{{ todoList.filter(todo => !todo.done).length }} 个</p>
+  </div>
+
+  <script>
+    const { createApp } = Vue
+    createApp({
+      data() {
+        return {
+          todoText: '',
+          todoList: [
+            { text: '学习 Vue 指令', done: false },
+            { text: '写待办清单', done: false }
+          ]
+        }
+      },
+      methods: {
+        addTodo() {
+          if (this.todoText.trim()) {
+            this.todoList.push({ text: this.todoText, done: false })
+            this.todoText = ''
+          }
+        },
+        deleteTodo(index) {
+          this.todoList.splice(index, 1)
+        }
+      }
+    }).mount('#app')
+  </script>
+</body>
+</html>
